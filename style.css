@@ -1,0 +1,288 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0; /* elimină spațiul implicit din jurul paginii */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* fonturile folosite pe site */
+    background: #f4f6f8; /* fundalul paginii */
+    color: black; /* culoarea textului implicit */
+    line-height: 1.6; /* distanța între rânduri */
+}
+
+/* ===== NAV ===== */
+nav {
+    background: white; /* bara sus gri */
+    padding: 15px 20px; /* spațiu în interiorul barei */
+    text-align: center; /* centrează link-urile */
+}
+
+nav a {
+    color: black; /* text alb în bara de navigare */
+    margin: 0 15px; /* spațiu între link-uri */
+    text-decoration: none; /* fără subliniere */
+    font-weight: bold; /* text bold */
+    transition: color 0.3s; /* tranziție la hover */
+}
+
+nav a:hover {
+    color: #ffcc00; /* galben la hover */
+}
+
+/* ===== HERO ===== */
+header.hero { /* secțiune principală cu imagine de fundal */
+    position: relative;
+    background-image: url('poze/hero.jpg'); /* imagine de fundal */
+    background-size: cover; /* imagine acoperă întreaga zonă */
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 500px; /* înălțimea secțiunii */
+    display: flex; /* pentru alinierea conținutului */
+    flex-direction: column; /* elemente pe verticală */
+    justify-content: center; /* centru vertical */
+    align-items: center; /* centru orizontal */
+    text-align: center;
+    color: white; /* culoarea textului */
+}
+
+/* overlay semi-transparent peste imagine */
+header.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4); /* semi-transparent negru */
+    z-index: 0; /* sub text */
+}
+
+header.hero h1,
+header.hero p,
+header.hero .btn {
+    position: relative;
+    z-index: 1; /* deasupra overlay-ului */
+    margin: 10px 0;
+}
+
+/* titlu */
+header.hero h1 {
+    font-size: 3em;
+    font-weight: bold;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+/* text descriptiv */
+header.hero p {
+    font-size: 1.2em;
+    max-width: 600px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+/* buton */
+header.hero .btn {
+    background: #ffcc00; /* galben */
+    color: #000; /* text negru */
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+header.hero .btn:hover {
+    background: #e6b800; /* galben mai închis */
+    color: #000;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 60px 20px; /* spațiu sus-jos și stânga-dreapta */
+    max-width: 1200px; /* lățime maximă */
+    margin: auto; /* centru pe pagină */
+}
+
+/* ===== SERVICES CARD ===== */
+.services {
+    display: flex; /* flexbox pentru carduri */
+    flex-direction: row; /* aranjare pe orizontală */
+    justify-content: space-around; /* spațiu egal între carduri */
+    flex-wrap: wrap; /* mută cardurile pe rânduri dacă nu încape */
+    gap: 20px; /* spațiu între carduri */
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #000;
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    color: black;
+}
+
+.card-container {
+    display: flex;              /* așază cardurile pe rând */
+    justify-content: center;    /* centru orizontal */
+    gap: 20px;                  /* spațiu între carduri */
+    flex-wrap: wrap;            /* dacă e ecran mic, trec pe rândul următor */
+}
+
+.card {
+    background: white;         
+    border: 3px solid #e6b800;
+    border-radius: 10px;
+    padding: 25px;              /* mai compact decât înainte */
+    width: 220px;               /* lățime fixă */
+    min-height: 300px;          /* inaltimea va fi minim 300, va fi in functie de cat e textul*/
+    overflow: visible;           /* ascunde ce depășește */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card img {
+    width: 100%;               
+    height: 160px;              /* păstrează proporția imaginii functia de auto*/
+    border-radius: 8px;
+    margin-bottom: 10px;       /* puțin spațiu sub poză */
+}
+
+.card h3 {
+    font-size: 0.8em;          
+    font-weight: 300;
+    margin-bottom: 8px;        
+    color:black;
+}
+
+.card p {
+    font-size: 0.6em;          
+    line-height: 1.3;          
+    color: black;
+    margin-bottom: 0;           /* elimină spațiul inutil */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== WHY US ===== */
+.why-us {
+    text-align: center;              /* totul centrat */
+    padding: 60px 20px;              /* spațiu sus-jos și stânga-dreapta */
+    background: #f0f0f0;             /* un gri deschis de fundal */
+}
+
+.why-us h2 {
+    font-size: 2em;                   /* titlu mai mare */
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #222;                      /* text închis */
+}
+
+.why-us ul {
+    list-style: none;                 /* fără buline */
+    padding: 0;
+    display: flex;                    /* așezăm elementele pe orizontală */
+    flex-wrap: wrap;                  /* dacă e ecran mic, merg pe rânduri */
+    justify-content: center;          /* centru pe pagina */
+    gap: 20px;                        /* spațiu între „cutii” */
+}
+
+.why-us ul li {
+    background: #ffcc00;              /* galben pentru contrast */
+    color: #000;                      /* text negru */
+    padding: 20px 25px;               /* mai mult aer în interior */
+    border-radius: 10px;              /* colțuri rotunjite */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* umbre subtile */
+    flex: 1 1 200px;                  /* fiecare li ocupă minim 200px */
+    max-width: 300px;                 /* nu se lungește prea mult */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.why-us ul li:hover {
+    transform: translateY(-5px);       /* efect mic la hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+/* ===== DESPRE NOI ===== */
+section h2 {
+    font-size: 2em;
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+section p {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #444;
+    max-width: 700px;      /* text mai compact pe lățime */
+    margin: 0 auto 20px auto; /* centru și spațiu jos */
+    text-align: center;
+}
+
+section .btn {
+    display: inline-block;
+    background: #ffcc00;     /* galben site */
+    color: #000;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+section .btn:hover {
+    background: #e6b800;    /* galben mai închis la hover */
+    transform: translateY(-3px);
+}
+
+/* ===== CALL TO ACTION ===== */
+section:nth-of-type(2) {
+    background: #222;        /* fundal închis */
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+section:nth-of-type(2) h2 {
+    color: #ffcc00;          /* titlu galben pe fundal închis */
+}
+
+section:nth-of-type(2) .btn {
+    background: white;
+    color: #222;
+}
+
+section:nth-of-type(2) .btn:hover {
+    background: #f4f6f8;
+    color: #222;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #222; /* fundal închis */
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .services {
+        flex-direction: column; /* carduri pe verticală */
+        align-items: center;
+    }
+
+    header.hero h1 {
+        font-size: 2em; /* titlu mai mic pe mobil */
+    }
+
+    header.hero p {
+        font-size: 1em; /* text descriptiv mai mic */
+        max-width: 90%;
+    }
+}
